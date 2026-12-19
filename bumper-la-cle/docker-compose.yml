@@ -1,0 +1,28 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bumper-la-cle_web_1
+      APP_PORT: 3000
+
+  web:
+    image: node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+    restart: on-failure
+    stop_grace_period: 10s
+    working_dir: /app
+    command: ["node", "server.js"]
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      UMBREL_APP_DATA: /umbrel/app-data
+      UMBREL_SEED: /umbrel/seed/seed
+      SELF_APP_ID: bumper-la-cle
+    volumes:
+      # App code (shipped with the store), read-only
+      - ${APP_DATA_DIR}/app:/app:ro
+      # Encrypted vault
+      - ${APP_DATA_DIR}/data:/data
+      # Detection of installed apps and their credentials: read-only
+      - ${UMBREL_ROOT}/app-data:/umbrel/app-data:ro
+      - ${UMBREL_ROOT}/db/umbrel-seed:/umbrel/seed:ro

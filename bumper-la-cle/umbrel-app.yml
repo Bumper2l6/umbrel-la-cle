@@ -1,0 +1,37 @@
+manifestVersion: 1
+id: bumper-la-cle
+category: utilities
+name: La Clé
+version: "1.0.0"
+tagline: Tous les accès de ton serveur Umbrel, dans un coffre-fort
+icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-la-cle/app/public/icon.svg
+description: >-
+  La Clé rassemble les identifiants, mots de passe et clés API de toutes les apps de ton Umbrel
+  dans un coffre-fort chiffré, protégé par ton propre identifiant et mot de passe maître (choisis
+  à la première ouverture).
+
+
+  Chaque nouvelle app installée sur Umbrel est détectée automatiquement : ses identifiants par
+  défaut, le mot de passe généré par Umbrel et ses clés API sont ajoutés au coffre, sans que tu
+  aies à le déverrouiller. Tu peux aussi ajouter et modifier tes propres accès (trackers, SSH, etc.).
+
+
+  Chiffrement : chaque entrée est scellée avec une clé publique X25519 + AES-256-GCM ; la clé
+  privée est elle-même chiffrée par ton mot de passe maître (scrypt). Sans ton mot de passe,
+  le fichier du coffre est illisible.
+
+
+  Accès en lecture seule : La Clé lit les dossiers des apps et la graine Umbrel (pour recalculer
+  les mots de passe générés), sans jamais rien y modifier.
+releaseNotes: >-
+  Première version.
+developer: Bumper
+website: https://github.com/Bumper2l6/umbrel-la-cle
+dependencies: []
+repo: https://github.com/Bumper2l6/umbrel-la-cle
+support: https://github.com/Bumper2l6/umbrel-la-cle/issues
+port: 4747
+gallery: []
+path: ""
+submitter: Bumper
+submission: https://github.com/Bumper2l6/umbrel-la-cle

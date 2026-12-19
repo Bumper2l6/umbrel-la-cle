@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2a40"/>
+      <stop offset="1" stop-color="#0b0f18"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a465e"/>
+      <stop offset="1" stop-color="#232b3b"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c3649"/>
+      <stop offset="1" stop-color="#1a2130"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d98f"/>
+      <stop offset=".55" stop-color="#d9ad55"/>
+      <stop offset="1" stop-color="#a87a2a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#d9ad55" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#d9ad55" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <rect width="256" height="256" fill="url(#glow)"/>
+
+  <!-- feet -->
+  <rect x="62" y="200" width="26" height="14" rx="4" fill="#a87a2a"/>
+  <rect x="168" y="200" width="26" height="14" rx="4" fill="#a87a2a"/>
+
+  <!-- safe body -->
+  <rect x="44" y="44" width="168" height="160" rx="22" fill="url(#body)"/>
+  <rect x="44" y="44" width="168" height="160" rx="22" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".9"/>
+
+  <!-- door -->
+  <rect x="60" y="60" width="136" height="128" rx="14" fill="url(#door)" stroke="#11161f" stroke-width="2"/>
+
+  <!-- hinges -->
+  <rect x="54" y="78" width="10" height="20" rx="3" fill="url(#gold)"/>
+  <rect x="54" y="150" width="10" height="20" rx="3" fill="url(#gold)"/>
+
+  <!-- dial -->
+  <circle cx="118" cy="124" r="38" fill="#141a26" stroke="url(#gold)" stroke-width="5"/>
+  <g stroke="#d9ad55" stroke-width="3" stroke-linecap="round" opacity=".9">
+    <line x1="118" y1="92" x2="118" y2="99"/>
+    <line x1="118" y1="149" x2="118" y2="156"/>
+    <line x1="86" y1="124" x2="93" y2="124"/>
+    <line x1="143" y1="124" x2="150" y2="124"/>
+    <line x1="95.4" y1="101.4" x2="99.6" y2="105.6"/>
+    <line x1="136.4" y1="142.4" x2="140.6" y2="146.6"/>
+    <line x1="140.6" y1="101.4" x2="136.4" y2="105.6"/>
+    <line x1="99.6" y1="142.4" x2="95.4" y2="146.6"/>
+  </g>
+  <circle cx="118" cy="124" r="17" fill="url(#gold)"/>
+  <circle cx="118" cy="124" r="6" fill="#141a26"/>
+  <line x1="118" y1="107" x2="118" y2="113" stroke="#141a26" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- key-shaped handle -->
+  <g fill="url(#gold)">
+    <circle cx="176" cy="104" r="11"/>
+    <rect x="172" y="110" width="8" height="46" rx="3"/>
+    <rect x="180" y="138" width="9" height="6" rx="2"/>
+    <rect x="180" y="148" width="7" height="6" rx="2"/>
+  </g>
+  <circle cx="176" cy="104" r="4.5" fill="#1a2130"/>
+</svg>
