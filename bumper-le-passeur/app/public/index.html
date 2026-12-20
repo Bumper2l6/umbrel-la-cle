@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Le Passeur</title>
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<img src="icon.svg" alt="" class="logo">
+		<div>
+			<h1>Le Passeur</h1>
+			<p class="sub">Copie des fichiers d'Umbrel vers un PC du réseau</p>
+		</div>
+	</header>
+
+	<main class="layout">
+		<section class="pane" id="src-pane">
+			<div class="pane-head">
+				<h2><span class="step">1</span> Fichiers sur Umbrel</h2>
+				<div class="pane-tools">
+					<button class="btn small" id="src-all" type="button">Tout cocher</button>
+				</div>
+			</div>
+			<nav class="crumbs" id="src-crumbs"></nav>
+			<ul class="list" id="src-list"></ul>
+		</section>
+
+		<section class="pane" id="dst-pane">
+			<div class="pane-head">
+				<h2><span class="step">2</span> Dossier de destination</h2>
+				<div class="pane-tools">
+					<button class="btn small" id="dst-mkdir" type="button">+ Nouveau dossier</button>
+				</div>
+			</div>
+			<nav class="crumbs" id="dst-crumbs"></nav>
+			<div class="space" id="dst-space"></div>
+			<ul class="list" id="dst-list"></ul>
+			<div class="empty-shares" id="no-shares" hidden>
+				<p><strong>Aucun partage réseau n'est connecté à Umbrel.</strong></p>
+				<p>Pour ajouter le PC : ouvre l'app <em>Fichiers</em> d'Umbrel, puis <em>Réseau</em> → <em>Ajouter un partage</em>, et entre l'adresse du PC (par ex. 192.168.0.100), le nom du dossier partagé, ton nom d'utilisateur et ton mot de passe Windows.</p>
+				<button class="btn small" id="reload-shares" type="button">Réessayer</button>
+			</div>
+		</section>
+	</main>
+
+	<section class="bar" id="bar">
+		<div class="bar-info">
+			<div id="sel-summary">Aucun fichier sélectionné</div>
+			<div class="chips" id="sel-chips"></div>
+		</div>
+		<div class="bar-actions">
+			<label class="conflict">
+				Si le fichier existe déjà
+				<select id="conflict">
+					<option value="skip">l'ignorer (même taille)</option>
+					<option value="overwrite">le remplacer</option>
+				</select>
+			</label>
+			<button class="btn primary" id="go" type="button" disabled>Transférer</button>
+		</div>
+	</section>
+
+	<section class="jobs-wrap">
+		<div class="pane-head">
+			<h2>Transferts</h2>
+			<button class="btn small" id="clear-jobs" type="button">Effacer l'historique</button>
+		</div>
+		<ul class="jobs" id="jobs"><li class="muted">Aucun transfert pour l'instant.</li></ul>
+	</section>
+
+	<div class="toast" id="toast" hidden></div>
+	<script src="app.js"></script>
+</body>
+</html>

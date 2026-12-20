@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18323c"/>
+      <stop offset="1" stop-color="#0b1519"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fb8af"/>
+      <stop offset="1" stop-color="#7fe0d6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0cd7d"/>
+      <stop offset="1" stop-color="#c9963f"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- water -->
+  <path d="M28 196 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#3fb8af" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M44 216 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#3fb8af" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>
+  <!-- left shore: server (Umbrel) -->
+  <rect x="30" y="92" width="58" height="80" rx="10" fill="#1f3a45" stroke="#3a5d6b" stroke-width="3"/>
+  <rect x="40" y="106" width="38" height="8" rx="4" fill="#3a5d6b"/>
+  <rect x="40" y="124" width="38" height="8" rx="4" fill="#3a5d6b"/>
+  <circle cx="72" cy="155" r="5" fill="#7fe0d6"/>
+  <!-- right shore: screen (PC / Plex) -->
+  <rect x="164" y="96" width="66" height="50" rx="8" fill="#1f3a45" stroke="#3a5d6b" stroke-width="3"/>
+  <path d="M190 110 l18 11 l-18 11 z" fill="url(#gold)"/>
+  <rect x="190" y="150" width="14" height="14" fill="#3a5d6b"/>
+  <rect x="178" y="162" width="38" height="8" rx="4" fill="#3a5d6b"/>
+  <!-- crossing arc -->
+  <path d="M70 84 C 96 30, 160 30, 186 84" fill="none" stroke="url(#teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <path d="M172 72 L190 90 L196 66" fill="none" stroke="#7fe0d6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- the ferry carrying a file -->
+  <path d="M96 176 h64 l-10 16 h-44 z" fill="url(#gold)"/>
+  <path d="M114 142 h20 l8 8 v26 h-28 z" fill="#e6edf1"/>
+  <path d="M134 142 v8 h8" fill="#b9c6cc"/>
+</svg>

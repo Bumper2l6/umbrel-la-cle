@@ -42,3 +42,28 @@ sudo docker exec -e LACLE_PASSWORD='...' bumper-la-cle_web_1 \
   node cli.js add --title "My tracker" --username me --url https://example.org --field "Passkey=abcd"
 ```
 The entry is sealed with the public key and shows up in the vault within 30 seconds.
+
+---
+
+# Le Passeur: copy files to a PC on the network
+
+<img src="bumper-le-passeur/app/public/icon.svg" width="96" align="right" alt="Le Passeur logo">
+
+**Le Passeur**, the second app in this store, copies files from your Umbrel storage to another computer, for
+example the PC running Plex.
+
+- **Two panes**: tick files or folders in Umbrel's storage on the left, and pick the destination folder on the PC on the right (you can also create a folder there).
+- **Background queue**: progress, speed, time remaining, cancel, and history.
+- **Safe copies**:
+  - Umbrel storage is mounted **read-only**.
+  - Each file is written under a temporary name, its size is checked, then it is renamed, so Plex never sees a half-copied file.
+  - Before starting, the app checks there is enough free space.
+  - It refuses to write to a share that is not mounted.
+- **Retry**: restarting a transfer skips the files that were already copied.
+
+### Prerequisites
+
+1. On the PC (Windows), **share** the folder where the files should go (Properties → Sharing). The network must be set to *Private*.
+2. In Umbrel, open **Files → Network → Add share**, and enter the PC's address, the share name and your Windows credentials.
+
+Le Passeur uses that share as umbrelOS mounts it, under `~/umbrel/network/<ip>/<share>`. **It stores no password.**

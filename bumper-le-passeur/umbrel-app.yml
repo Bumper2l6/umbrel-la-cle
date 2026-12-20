@@ -1,0 +1,37 @@
+manifestVersion: 1
+id: bumper-le-passeur
+category: files
+name: Le Passeur
+version: "1.0.0"
+tagline: Copie tes films et fichiers d'Umbrel vers un PC du réseau
+icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-le-passeur/app/public/icon.svg
+description: >-
+  Le Passeur transfère des fichiers de ton Umbrel vers un autre ordinateur du réseau, par exemple
+  le PC qui fait tourner Plex.
+
+
+  À gauche, tu parcours le stockage d'Umbrel et tu coches les fichiers ou dossiers à envoyer. À
+  droite, tu choisis le dossier de destination sur le PC (et tu peux en créer un). Un clic, et la
+  copie démarre en arrière-plan, avec la progression, la vitesse et le temps restant.
+
+
+  Le PC doit avoir un dossier partagé, ajouté dans l'app Fichiers d'Umbrel (Réseau → Ajouter un
+  partage). Le Passeur se sert de ce partage monté par umbrelOS : il ne stocke aucun mot de passe.
+
+
+  Sécurité : le stockage d'Umbrel est monté en lecture seule (rien n'y est jamais supprimé ni
+  modifié). Chaque fichier est écrit sous un nom temporaire, vérifié, puis renommé : Plex ne voit
+  jamais de fichier à moitié copié. Si un transfert est interrompu, le relancer ignore les fichiers
+  déjà copiés.
+releaseNotes: >-
+  Première version.
+developer: Bumper
+website: https://github.com/Bumper2l6/umbrel-la-cle
+dependencies: []
+repo: https://github.com/Bumper2l6/umbrel-la-cle
+support: https://github.com/Bumper2l6/umbrel-la-cle/issues
+port: 4748
+gallery: []
+path: ""
+submitter: Bumper
+submission: https://github.com/Bumper2l6/umbrel-la-cle

@@ -1,0 +1,34 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bumper-le-passeur_web_1
+      APP_PORT: 3000
+
+  web:
+    image: node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+    restart: on-failure
+    stop_grace_period: 10s
+    user: "1000:1000"
+    working_dir: /app
+    command: ["node", "server.js"]
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      SOURCE_DIR: /source
+      DEST_DIR: /network
+    volumes:
+      # App code (shipped with the store), read-only
+      - ${APP_DATA_DIR}/app:/app:ro
+      # Transfer history
+      - ${APP_DATA_DIR}/data:/data
+      # Umbrel storage (Downloads, Documents, Photos...): READ-ONLY
+      - ${UMBREL_ROOT}/home:/source:ro
+      # Network shares mounted by umbrelOS (Files → Network). "rslave" lets
+      # the app see a share mounted after it started.
+      - type: bind
+        source: ${UMBREL_ROOT}/network
+        target: /network
+        bind:
+          propagation: rslave
