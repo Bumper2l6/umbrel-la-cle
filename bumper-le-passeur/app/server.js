@@ -166,7 +166,7 @@ function publicJob(j) {
 	return rest;
 }
 
-async function createJob({ sources, dest, conflict }) {
+async function createJob({ sources, dest, conflict, auto }) {
 	if (!Array.isArray(sources) || sources.length === 0) throw new HttpError(400, 'Aucun fichier sélectionné');
 	if (sources.length > 5000) throw new HttpError(400, 'Trop d\'éléments sélectionnés');
 	const absSources = [];
@@ -195,6 +195,7 @@ async function createJob({ sources, dest, conflict }) {
 		bytesTotal: 0, bytesDone: 0,
 		speed: 0, current: null, errors: [], message: null,
 	};
+	if (auto) job.auto = auto;
 	jobs.unshift(job);
 	trimHistory();
 	saveJobs(true);
@@ -230,7 +231,7 @@ function pump() {
 			next.speed = 0;
 			running = null;
 			saveJobs(true);
-			setImmediate(pump);
+			automation.onJobFinished(next).catch((e) => console.error('[auto]', e)).finally(() => setImmediate(pump));
 		});
 }
 
@@ -358,6 +359,21 @@ async function selectionSize(sources) {
 	return { bytes, files, partial };
 }
 
+// Puts a finished job back in the queue (automatic retries).
+function requeue(job, message) {
+	Object.assign(job, {
+		status: 'queued', filesTotal: 0, filesDone: 0, filesSkipped: 0, bytesTotal: 0, bytesDone: 0,
+		speed: 0, current: null, errors: [], message, startedAt: undefined, finishedAt: undefined,
+	});
+	saveJobs(true);
+	pump();
+}
+
+const automation = require('./auto.js')({
+	DATA_DIR, SOURCE_DIR, DEST_DIR, HttpError, safeResolve, relOf, shareOf, createJob, requeue,
+	saveJobs, getJobs: () => jobs,
+});
+
 // ---------------------------------------------------------------- http
 
 const MIME = {
@@ -415,6 +431,10 @@ async function handle(req, res) {
 		if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Méthode non autorisée');
 		return serveStatic(req, res, p);
 	}
+	// Webhook for Radarr / Sonarr: authenticated by the secret token in the URL, not by the CSRF header.
+	const hook = p.match(/^\/api\/hook\/([A-Za-z0-9_-]{1,200})$/);
+	if (hook && req.method === 'POST') return send(res, 200, await automation.handleHook(hook[1], await readJson(req)));
+
 	// CSRF: a custom header cannot be sent cross-origin without CORS preflight.
 	if (req.method !== 'GET' && req.headers['x-passeur'] !== '1') throw new HttpError(403, 'Requête refusée');
 
@@ -425,7 +445,7 @@ async function handle(req, res) {
 			shares.push({ path: relOf(DEST_DIR, mp), host, share: rest.join('/'), space: await freeSpace(mp) });
 		}
 		shares.sort((a, b) => a.path.localeCompare(b.path));
-		return send(res, 200, { shares });
+		return send(res, 200, { shares, auto: automation.enabled(), autoPending: automation.pendingCount() });
 	}
 	if (req.method === 'GET' && p === '/api/list') {
 		return send(res, 200, await listDir(url.searchParams.get('root'), url.searchParams.get('path') || ''));
@@ -464,6 +484,7 @@ async function handle(req, res) {
 		}
 		if (req.method === 'POST' && m[2] === 'retry') {
 			if (['queued', 'scanning', 'running'].includes(job.status)) throw new HttpError(409, 'Ce transfert est en cours');
+			if (job.auto) { job.auto.retryAt = null; job.auto.attempts = (job.auto.attempts || 0) + 1; requeue(job, 'Relancé à la main'); return send(res, 200, publicJob(job)); }
 			const nj = await createJob({ sources: job.sources, dest: job.dest, conflict: 'skip' });
 			return send(res, 201, publicJob(nj));
 		}
@@ -486,6 +507,8 @@ async function handle(req, res) {
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 loadJobs();
+setInterval(() => { try { automation.retryTick(); } catch (e) { console.error('[auto]', e); } }, 60 * 1000).unref();
+setTimeout(() => automation.retryTick(), 5000).unref();
 const server = http.createServer((req, res) => {
 	handle(req, res).catch((e) => {
 		const status = e.status || (e.code === 'EEXIST' ? 409 : e.code === 'EACCES' || e.code === 'EPERM' ? 403 : 500);

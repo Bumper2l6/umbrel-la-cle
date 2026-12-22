@@ -108,3 +108,4 @@ button, input, select { font: inherit; color: inherit; }
 
 .toast { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); background: #22313b; border: 1px solid #36505f; padding: 10px 16px; border-radius: 10px; box-shadow: 0 8px 30px #000a; z-index: 20; max-width: 90vw; font-size: 14px; }
 .toast.err { border-color: #7a3a36; background: #3a2321; }
+.badge.auto { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); margin-right: 6px; }

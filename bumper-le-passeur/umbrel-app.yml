@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bumper-le-passeur
 category: files
 name: Le Passeur
-version: "1.0.0"
+version: "1.1.0"
 tagline: Copie tes films et fichiers d'Umbrel vers un PC du réseau
 icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-le-passeur/app/public/icon.svg
 description: >-
@@ -19,12 +19,19 @@ description: >-
   partage). Le Passeur se sert de ce partage monté par umbrelOS : il ne stocke aucun mot de passe.
 
 
-  Sécurité : le stockage d'Umbrel est monté en lecture seule (rien n'y est jamais supprimé ni
-  modifié). Chaque fichier est écrit sous un nom temporaire, vérifié, puis renommé : Plex ne voit
+  Mode automatique (optionnel) : branché sur Radarr et Sonarr, Le Passeur range chaque film ou
+  épisode importé dans les dossiers Plex du PC. Si le PC est éteint, il attend et réessaie. Une
+  fois la copie vérifiée, il peut demander à Radarr ou Sonarr de supprimer le fichier d'Umbrel.
+
+
+  Sécurité : le stockage d'Umbrel est monté en lecture seule (Le Passeur n'y supprime ni ne
+  modifie rien lui-même). Chaque fichier est écrit sous un nom temporaire, vérifié, puis renommé : Plex ne voit
   jamais de fichier à moitié copié. Si un transfert est interrompu, le relancer ignore les fichiers
   déjà copiés.
 releaseNotes: >-
-  Première version.
+  Mode automatique : les films et séries importés par Radarr et Sonarr sont copiés dans les
+  dossiers Plex du PC, avec nouvel essai si le PC est éteint et suppression optionnelle sur Umbrel
+  une fois la copie vérifiée.
 developer: Bumper
 website: https://github.com/Bumper2l6/umbrel-la-cle
 dependencies: []
