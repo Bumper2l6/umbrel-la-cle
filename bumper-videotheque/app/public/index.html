@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>La Vidéothèque</title>
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<img src="icon.svg" alt="" class="logo">
+		<div class="top-text">
+			<h1>La Vidéothèque</h1>
+			<p class="sub" id="sub">Chargement…</p>
+		</div>
+		<button class="btn" id="scan" type="button">Actualiser maintenant</button>
+	</header>
+
+	<section class="stats" id="stats"></section>
+	<div class="alert" id="alert" hidden></div>
+
+	<nav class="tabs" id="tabs">
+		<button type="button" data-tab="films" class="on">Films</button>
+		<button type="button" data-tab="series">Séries</button>
+		<button type="button" data-tab="changes">Changements</button>
+		<button type="button" data-tab="cleanup">Ménage</button>
+		<button type="button" data-tab="settings">Réglages</button>
+	</nav>
+
+	<main class="wrap">
+		<section id="tab-films" class="tab">
+			<div class="tools">
+				<input type="search" id="f-q" placeholder="Rechercher un film…" autocomplete="off">
+				<select id="f-quality">
+					<option value="">Toutes qualités</option>
+					<option>4K</option><option>1080p</option><option>720p</option><option>SD</option><option value="-">Inconnue</option>
+				</select>
+				<select id="f-sort">
+					<option value="title">Titre A→Z</option>
+					<option value="year">Année (récent)</option>
+					<option value="size">Taille (gros)</option>
+					<option value="mtime">Ajout (récent)</option>
+				</select>
+				<span class="count" id="f-count"></span>
+			</div>
+			<div class="table-wrap">
+				<table class="grid">
+					<thead><tr><th>Titre</th><th>Année</th><th>Qualité</th><th>Langue</th><th class="num">Taille</th><th>Ajouté</th></tr></thead>
+					<tbody id="f-body"></tbody>
+				</table>
+			</div>
+			<button class="btn more" id="f-more" type="button" hidden>Afficher plus</button>
+		</section>
+
+		<section id="tab-series" class="tab" hidden>
+			<div class="tools">
+				<input type="search" id="s-q" placeholder="Rechercher une série…" autocomplete="off">
+				<select id="s-sort">
+					<option value="name">Nom A→Z</option>
+					<option value="size">Taille (gros)</option>
+					<option value="count">Épisodes (plus)</option>
+					<option value="mtime">Ajout (récent)</option>
+				</select>
+				<span class="count" id="s-count"></span>
+			</div>
+			<ul class="shows" id="s-list"></ul>
+		</section>
+
+		<section id="tab-changes" class="tab" hidden>
+			<p class="muted intro">Chaque analyse est comparée à la précédente : les fichiers apparus, disparus ou modifiés sur le PC s'affichent ici.</p>
+			<ul class="changes" id="c-list"></ul>
+		</section>
+
+		<section id="tab-cleanup" class="tab" hidden>
+			<p class="muted intro">Pistes pour libérer de la place. Rien n'est supprimé par l'application : elle lit le PC en lecture seule.</p>
+			<div class="cards" id="cleanup"></div>
+		</section>
+
+		<section id="tab-settings" class="tab" hidden>
+			<form class="settings" id="settings">
+				<h2>Dossiers indexés</h2>
+				<p class="muted">Chemins des partages du PC tels qu'umbrelOS les monte (app Fichiers → Réseau). Partages montés : <span id="shares"></span></p>
+				<div id="roots"></div>
+				<button class="btn small" type="button" id="add-root">+ Ajouter un dossier</button>
+				<h2>Fréquence</h2>
+				<label class="inline">Analyser tous les <input type="number" id="interval" min="1" max="60" step="1"> jours</label>
+				<div class="form-actions"><button class="btn primary" type="submit">Enregistrer</button></div>
+			</form>
+		</section>
+	</main>
+
+	<div class="toast" id="toast" hidden></div>
+	<script src="app.js"></script>
+</body>
+</html>

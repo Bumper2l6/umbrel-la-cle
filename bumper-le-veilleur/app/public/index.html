@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Le Veilleur</title>
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<img src="icon.svg" alt="" class="logo">
+		<div class="top-text">
+			<h1>Le Veilleur</h1>
+			<p class="sub" id="sub">Chargement…</p>
+		</div>
+		<label class="switch" title="Notifications sur le téléphone via Home Assistant"><input type="checkbox" id="notify"> Notifications</label>
+	</header>
+
+	<main class="wrap">
+		<section class="verdict" id="verdict"></section>
+		<section class="grid" id="cards"></section>
+		<section class="panel">
+			<div class="panel-head">
+				<h2>Historique</h2>
+				<div class="seg" id="range">
+					<button type="button" data-h="6">6 h</button>
+					<button type="button" data-h="24" class="on">24 h</button>
+					<button type="button" data-h="168">7 jours</button>
+				</div>
+			</div>
+			<div class="charts" id="charts"></div>
+		</section>
+		<section class="panel">
+			<div class="panel-head"><h2>Applications</h2><span class="muted" id="apps-sum"></span></div>
+			<div class="apps" id="apps"></div>
+		</section>
+	</main>
+	<div class="toast" id="toast" hidden></div>
+	<script src="app.js"></script>
+</body>
+</html>

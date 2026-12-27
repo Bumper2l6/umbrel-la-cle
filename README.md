@@ -67,3 +67,43 @@ example the PC running Plex.
 2. In Umbrel, open **Files → Network → Add share**, and enter the PC's address, the share name and your Windows credentials.
 
 Le Passeur uses that share as umbrelOS mounts it, under `~/umbrel/network/<ip>/<share>`. **It stores no password.**
+
+---
+
+# La Vidéothèque: index of the films and series on a PC
+
+<img src="bumper-videotheque/app/public/icon.svg" width="96" align="right" alt="La Vidéothèque logo">
+
+**La Vidéothèque** keeps an inventory of the films and series stored on another computer, read through the network
+shares umbrelOS mounts (Files → Network).
+
+- **Films**: title, year, quality (4K/1080p/720p/SD), codec and language (MULTI, VFF, VFQ…) parsed from the file names; search, filters, sorting.
+- **Series**: episodes grouped by show and season, with missing and duplicate episodes.
+- **Weekly refresh** (adjustable), compared with the previous scan: the *Changements* tab lists what appeared or disappeared.
+- **Ménage**: duplicate films, biggest files, low-definition films.
+- **Safe**: shares are mounted **read-only**. If the PC is off, the previous index is kept and a new attempt is made every hour; a share that suddenly looks empty cancels the scan instead of wiping the index.
+
+---
+
+# Le Veilleur: umbrelOS health dashboard
+
+<img src="bumper-le-veilleur/app/public/icon.svg" width="96" align="right" alt="Le Veilleur logo">
+
+**Le Veilleur** says in one line whether your Umbrel is fine: system (CPU, memory, temperature, mains/battery), storage
+(free space, SMART), every app container, backups and custom timers, network (Internet, DNS, router, PC, shares),
+with a 7-day history. Problems that last trigger a Home Assistant phone notification, and a second one when they clear.
+
+It comes in two parts:
+
+1. the **app** (this store) only displays data and stores two settings; it has no access to Docker or the disks;
+2. the **collector** `bumper-le-veilleur/collector/veilleur.py` runs **on the host as root** every 5 minutes and writes
+   `status.json` / `history.jsonl` into the app's data folder. Install it once:
+
+```sh
+sudo cp bumper-le-veilleur/collector/veilleur.py ~/umbrel/custom-hooks/veilleur.py
+# in ~/umbrel/custom-hooks/pre-start (before any final "exit 0"):
+systemd-run --unit=veilleur --on-calendar="*:0/5" --timer-property=Persistent=false /usr/bin/python3 /home/umbrel/umbrel/custom-hooks/veilleur.py
+```
+
+SMART is read once a day through a one-shot privileged container (`veilleur-smartctl`, Alpine + smartmontools, built
+locally on first run). Notifications use a Home Assistant long-lived token in `/home/umbrel/.ha-token`.

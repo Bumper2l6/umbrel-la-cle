@@ -1,0 +1,37 @@
+manifestVersion: 1
+id: bumper-le-veilleur
+category: developer
+name: Le Veilleur
+version: "1.0.0"
+tagline: La santé de ton Umbrel en un coup d'œil, avec alertes sur ton téléphone
+icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-le-veilleur/app/public/icon.svg
+description: >-
+  Le Veilleur surveille ton Umbrel et te dit en une phrase si tout va bien.
+
+
+  Système : processeur, mémoire, température, alimentation secteur ou batterie. Stockage : espace
+  libre et santé SMART des disques (secteurs réalloués, usure des SSD). Applications : chaque
+  conteneur, son état et ses redémarrages. Tâches : sauvegardes, timers personnalisés, services
+  système en échec. Réseau : Internet, DNS, routeur, PC et partages réseau.
+
+
+  Un historique de 7 jours trace le processeur, la mémoire, la température et le disque. Quand un
+  problème apparaît (et dure), une notification part sur ton téléphone via Home Assistant, puis
+  une autre quand il est réglé.
+
+
+  Installation en deux temps : l'app affiche les données, et un petit collecteur (collector/veilleur.py
+  dans le dépôt) tourne sur l'hôte en root toutes les 5 minutes, lancé depuis custom-hooks/pre-start.
+  L'app elle-même n'a accès ni à Docker ni aux disques.
+releaseNotes: >-
+  Première version.
+developer: Bumper
+website: https://github.com/Bumper2l6/umbrel-la-cle
+dependencies: []
+repo: https://github.com/Bumper2l6/umbrel-la-cle
+support: https://github.com/Bumper2l6/umbrel-la-cle/issues
+port: 4750
+gallery: []
+path: ""
+submitter: Bumper
+submission: https://github.com/Bumper2l6/umbrel-la-cle
