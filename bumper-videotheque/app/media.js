@@ -83,6 +83,8 @@ const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9,
 function episodeInfo(relParts) {
 	const file = relParts[relParts.length - 1];
 	const s = words(stripExt(file));
+	// Specials, bonuses, OAV: season 0, never counted as missing or duplicate episodes.
+	if (/\b(sp[ée]cia(?:l|ux|les?)|bonus|oav|ova|betisier|bêtisier|bande annonce|making of)\b/i.test(relParts.join(' '))) return { season: 0, episode: null, episodeEnd: null };
 	let m = /\bS(\d{1,2}) ?E(\d{1,3})(?:[ -]?E?(\d{1,3}))?\b/i.exec(s) || null;
 	if (m) return { season: Number(m[1]), episode: Number(m[2]), episodeEnd: m[3] ? Number(m[3]) : null };
 	m = /\b(\d{1,2})x(\d{2,3})\b/i.exec(s);

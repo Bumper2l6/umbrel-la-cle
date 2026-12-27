@@ -147,7 +147,7 @@ function renderSeries() {
 	else if (sort === 'mtime') list = [...list].sort((a, b) => b.mtime - a.mtime);
 	$('s-count').textContent = `${list.length} série${list.length > 1 ? 's' : ''} · ${list.reduce((n, s) => n + s.count, 0)} épisodes`;
 	$('s-list').replaceChildren(...list.map((s) => {
-		const seasons = Object.keys(s.seasons).sort((a, b) => (a === '?' ? 999 : +a) - (b === '?' ? 999 : +b));
+		const seasons = Object.keys(s.seasons).sort((a, b) => (a === '?' ? 999 : a === '0' ? 998 : +a) - (b === '?' ? 999 : b === '0' ? 998 : +b));
 		const gaps = seasons.reduce((n, k) => n + s.seasons[k].missing.length, 0);
 		const quals = Object.entries(s.qualities).sort((a, b) => b[1] - a[1]).map(([k]) => k);
 		const open = openShows.has(s.key);
@@ -155,7 +155,7 @@ function renderSeries() {
 			el('span', { class: 'chev', text: open ? '▾' : '▸' }),
 			el('span', { class: 'show-name', text: s.name }),
 			el('span', { class: 'show-meta' },
-				`${seasons.filter((k) => k !== '?').length || seasons.length} saison${seasons.length > 1 ? 's' : ''} · ${s.count} ép. · ${fmtSize(s.size)}`),
+				`${seasons.filter((k) => k !== '?' && k !== '0').length || seasons.length} saison${seasons.filter((k) => k !== '?' && k !== '0').length > 1 ? 's' : ''} · ${s.count} ép. · ${fmtSize(s.size)}`),
 			...quals.map((k) => qualityBadge(k)),
 			gaps ? el('span', { class: 'gap', text: `${gaps} manquant${gaps > 1 ? 's' : ''}` }) : null);
 		const li = el('li', { class: 'show' + (open ? ' open' : '') }, head);
@@ -164,7 +164,7 @@ function renderSeries() {
 				const se = s.seasons[k];
 				return el('div', { class: 'season' },
 					el('div', { class: 'season-head' },
-						el('strong', { text: k === '?' ? 'Saison inconnue' : `Saison ${k}` }),
+						el('strong', { text: k === '?' ? 'Saison inconnue' : k === '0' ? 'Spéciaux et bonus' : `Saison ${k}` }),
 						el('span', { class: 'muted', text: ` ${se.episodes.length} fichier${se.episodes.length > 1 ? 's' : ''} · ${fmtSize(se.episodes.reduce((n, e) => n + e.size, 0))}` }),
 						se.missing.length ? el('span', { class: 'gap', text: `manque : ${se.missing.join(', ')}` }) : null,
 						se.duplicates.length ? el('span', { class: 'dup', text: `en double : ${se.duplicates.join(', ')}` }) : null),
@@ -219,7 +219,7 @@ function renderCleanup() {
 		for (const y of years) groups.push(l.filter((f) => f.year === y));
 		groups.push(l.filter((f) => !f.year));
 	}
-	const dups = groups.filter((l) => l.length > 1).sort((a, b) => b.reduce((n, f) => n + f.size, 0) - a.reduce((n, f) => n + f.size, 0));
+	const dups = groups.filter((l) => l.length > 1 && !l.every((f) => /\b(cd|disc|part|partie)\s?\d\b/i.test(f.rel.split('/').pop().replace(/[._]/g, ' ')))).sort((a, b) => b.reduce((n, f) => n + f.size, 0) - a.reduce((n, f) => n + f.size, 0));
 	const dupRows = dups.flatMap((l) => {
 		const keep = [...l].sort((a, b) => ({ '4K': 4, '1080p': 3, '720p': 2, SD: 1 }[b.quality] || 0) - ({ '4K': 4, '1080p': 3, '720p': 2, SD: 1 }[a.quality] || 0) || b.size - a.size)[0];
 		return l.map((f) => row(`${f === keep ? '✓' : '✗'} ${f.title}${f.year ? ' (' + f.year + ')' : ''} — ${f.quality || '?'}`, fmtSize(f.size), f.rel));

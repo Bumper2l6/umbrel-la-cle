@@ -94,8 +94,8 @@ async function walk(absRoot, onFile, onProgress) {
 		const files = [];
 		for (const d of entries) {
 			const r = rel ? rel + '/' + d.name : d.name;
-			if (d.isDirectory()) { if (!SKIP_DIRS.has(d.name.toLowerCase()) && !d.name.startsWith('.')) stack.push(r); }
-			else if (d.isFile() && !d.name.startsWith('._') && M.VIDEO_EXT.has(path.extname(d.name).toLowerCase()) && !d.name.endsWith('.passeur-part')) files.push(r);
+			if (d.isDirectory()) { if (!SKIP_DIRS.has(d.name.toLowerCase()) && !d.name.startsWith('.') && !d.name.startsWith('_') && d.name.toLowerCase() !== 'sample') stack.push(r); }
+			else if (d.isFile() && !d.name.startsWith('._') && !/[.\s_-]sample[.\s_-]/i.test(d.name) && M.VIDEO_EXT.has(path.extname(d.name).toLowerCase()) && !d.name.endsWith('.passeur-part')) files.push(r);
 		}
 		// stat in small parallel batches (SMB round trips)
 		for (let i = 0; i < files.length; i += 16) {
