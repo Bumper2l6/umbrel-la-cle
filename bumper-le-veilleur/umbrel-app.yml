@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bumper-le-veilleur
 category: developer
 name: Le Veilleur
-version: "1.0.0"
+version: "1.0.1"
 tagline: La santé de ton Umbrel en un coup d'œil, avec alertes sur ton téléphone
 icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-le-veilleur/app/public/icon.svg
 description: >-
@@ -24,7 +24,7 @@ description: >-
   dans le dépôt) tourne sur l'hôte en root toutes les 5 minutes, lancé depuis custom-hooks/pre-start.
   L'app elle-même n'a accès ni à Docker ni aux disques.
 releaseNotes: >-
-  Première version.
+  Les mises à jour de l'interface s'affichent tout de suite (plus d'ancienne version gardée en cache par le navigateur).
 developer: Bumper
 website: https://github.com/Bumper2l6/umbrel-la-cle
 dependencies: []

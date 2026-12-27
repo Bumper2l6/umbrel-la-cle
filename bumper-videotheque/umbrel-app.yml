@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bumper-videotheque
 category: media
 name: La Vidéothèque
-version: "1.0.2"
+version: "1.0.3"
 tagline: L'index de tes films et séries stockés sur un PC du réseau
 icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-videotheque/app/public/icon.svg
 description: >-
@@ -24,7 +24,7 @@ description: >-
   partage). Les partages sont montés en lecture seule : La Vidéothèque ne modifie ni ne supprime
   jamais rien. Si le PC est éteint, elle garde le dernier index et réessaie toutes les heures.
 releaseNotes: >-
-  Nouvelle colonne Format (.mkv, .avi, .mp4…) dans la liste des films, avec un filtre par format.
+  Les mises à jour de l'interface s'affichent tout de suite (plus d'ancienne version gardée en cache par le navigateur).
 developer: Bumper
 website: https://github.com/Bumper2l6/umbrel-la-cle
 dependencies: []

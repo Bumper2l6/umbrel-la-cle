@@ -286,7 +286,7 @@ async function serveStatic(res, pathname) {
 	const rel = pathname === '/' ? 'index.html' : pathname.slice(1);
 	const abs = path.resolve(PUBLIC_DIR, rel);
 	if (!abs.startsWith(PUBLIC_DIR + path.sep)) return send(res, 404, 'Introuvable');
-	try { send(res, 200, await fsp.readFile(abs), { 'Content-Type': MIME[path.extname(abs)] || 'application/octet-stream', 'Cache-Control': rel === 'index.html' ? 'no-cache' : 'public, max-age=300' }); }
+	try { send(res, 200, await fsp.readFile(abs), { 'Content-Type': MIME[path.extname(abs)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); }
 	catch { send(res, 404, 'Introuvable'); }
 }
 
