@@ -118,9 +118,11 @@ const qualityBadge = (q) => el('span', { class: 'q q-' + (q ? q.toLowerCase() : 
 function renderFilms() {
 	const q = norm($('f-q').value.trim());
 	const qual = $('f-quality').value;
+	const fmt = $('f-format').value;
 	const sort = $('f-sort').value;
 	let list = IDX.films.filter((f) => (!q || norm(f.title + ' ' + (f.year || '') + ' ' + (f.collection || '') + ' ' + f.rel).includes(q))
-		&& (!qual || (qual === '-' ? !f.quality : f.quality === qual)));
+		&& (!qual || (qual === '-' ? !f.quality : f.quality === qual))
+		&& (!fmt || f.ext === fmt));
 	if (sort === 'year') list = [...list].sort((a, b) => (b.year || 0) - (a.year || 0));
 	else if (sort === 'size') list = [...list].sort((a, b) => b.size - a.size);
 	else if (sort === 'mtime') list = [...list].sort((a, b) => b.mtime - a.mtime);
@@ -130,6 +132,7 @@ function renderFilms() {
 		el('td', { class: 'title' }, el('span', { text: f.title }), f.collection && f.collection !== f.title ? el('span', { class: 'coll', text: f.collection }) : null),
 		el('td', { text: f.year || '' }),
 		el('td', null, qualityBadge(f.quality), f.codec ? el('span', { class: 'codec', text: f.codec }) : null),
+		el('td', null, el('span', { class: 'fmt fmt-' + f.ext, text: '.' + f.ext })),
 		el('td', { class: 'langs', text: f.langs.join(' ') }),
 		el('td', { class: 'num', text: fmtSize(f.size) }),
 		el('td', { class: 'muted', text: fmtDate(f.mtime) }))));
@@ -265,7 +268,17 @@ function renderSettings() {
 
 // ---------------------------------------------------------------- wiring
 
-function renderAll() { renderFilms(); renderSeries(); renderChanges(); renderCleanup(); }
+function fillFormats() {
+	const sel = $('f-format');
+	const cur = sel.value;
+	const counts = new Map();
+	for (const f of IDX.films) counts.set(f.ext, (counts.get(f.ext) || 0) + 1);
+	sel.replaceChildren(el('option', { value: '', text: 'Tous formats' }),
+		...[...counts].sort((a, b) => b[1] - a[1]).map(([e, n]) => el('option', { value: e, text: `.${e} (${n})` })));
+	sel.value = counts.has(cur) ? cur : '';
+}
+
+function renderAll() { fillFormats(); renderFilms(); renderSeries(); renderChanges(); renderCleanup(); }
 
 $('tabs').addEventListener('click', (e) => {
 	const b = e.target.closest('button[data-tab]');
@@ -274,7 +287,7 @@ $('tabs').addEventListener('click', (e) => {
 	for (const t of document.querySelectorAll('.tab')) t.hidden = t.id !== 'tab-' + b.dataset.tab;
 	if (b.dataset.tab === 'settings') renderSettings();
 });
-for (const id of ['f-q', 'f-quality', 'f-sort']) $(id).addEventListener('input', () => { filmLimit = 200; renderFilms(); });
+for (const id of ['f-q', 'f-quality', 'f-format', 'f-sort']) $(id).addEventListener('input', () => { filmLimit = 200; renderFilms(); });
 $('f-more').addEventListener('click', () => { filmLimit += 400; renderFilms(); });
 for (const id of ['s-q', 's-sort']) $(id).addEventListener('input', renderSeries);
 $('add-root').addEventListener('click', () => $('roots').insertBefore(rootRow({ type: 'films' }), $('share-list')));

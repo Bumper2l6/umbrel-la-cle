@@ -70,6 +70,10 @@ button, input, select { font: inherit; color: inherit; }
 .grid .coll { display: block; color: var(--muted); font-size: 12px; }
 .grid .langs { color: var(--muted); font-size: 12.5px; }
 .codec { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.fmt { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.fmt-mkv { color: #7fe0d6; }
+.fmt-mp4, .fmt-m4v { color: #93c5fd; }
+.fmt-avi, .fmt-mpg, .fmt-mpeg, .fmt-divx, .fmt-wmv, .fmt-flv, .fmt-vob { color: var(--warn); }
 
 .q { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 20px; background: var(--panel-2); color: var(--muted); margin-right: 4px; }
 .q-4k { background: #8b5cf626; color: #c4a7ff; }
