@@ -1,0 +1,30 @@
+manifestVersion: 1
+id: bumper-komga
+category: media
+name: Komga BD
+version: "1.30.3"
+tagline: Ta bibliothèque de BD, comics et mangas, lue depuis le partage « BD » du PC
+icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-komga/app/icon.svg
+description: >-
+  Komga (https://komga.org) range et affiche une collection de BD, comics et mangas (CBZ, CBR, PDF,
+  EPUB) : séries, tomes, couvertures, progression de lecture, lecteur dans le navigateur.
+
+
+  Cette version est branchée sur le dossier partagé « BD » du PC 192.168.0.100, ajouté dans l'app
+  Fichiers d'Umbrel (Réseau → Ajouter un partage). Komga le lit en lecture seule, et ne voit aucun
+  autre dossier du réseau. Les nouveaux tomes sont déposés dans ce même dossier par Mylar BD.
+
+
+  Au premier lancement, crée le compte administrateur, puis ajoute une bibliothèque sur le dossier /bd.
+releaseNotes: >-
+  Première version : Komga 1.30.3 sur le partage réseau « BD ».
+developer: Gotson (Komga), paquet Bumper
+website: https://komga.org
+dependencies: []
+repo: https://github.com/gotson/komga
+support: https://github.com/Bumper2l6/umbrel-la-cle/issues
+port: 4751
+gallery: []
+path: ""
+submitter: Bumper
+submission: https://github.com/Bumper2l6/umbrel-la-cle

@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: bumper-mylar
+category: media
+name: Mylar BD
+version: "0.11.0"
+tagline: Suit tes séries de BD, comics et mangas et télécharge les nouveaux tomes
+icon: https://raw.githubusercontent.com/Bumper2l6/umbrel-la-cle/main/bumper-mylar/app/icon.svg
+description: >-
+  Mylar3 (https://github.com/mylar3/mylar3) fait pour les BD, comics et mangas ce que Radarr fait
+  pour les films : tu suis des séries, il guette les nouveaux tomes, les récupère avec ton client
+  torrent via Prowlarr, puis les renomme et les range.
+
+
+  Cette version range les tomes dans le dossier partagé « BD » du PC 192.168.0.100 (ajouté dans
+  l'app Fichiers d'Umbrel), le même que lit Komga BD, et partage le dossier Téléchargements d'Umbrel
+  avec les clients torrent. Les métadonnées viennent de ComicVine (clé API gratuite à créer sur
+  comicvine.gamespot.com) : très complètes pour les comics, partielles pour la BD franco-belge.
+releaseNotes: >-
+  Première version : Mylar3 0.11.0 (image linuxserver) sur le partage réseau « BD ».
+developer: Mylar3, paquet Bumper
+website: https://github.com/mylar3/mylar3
+dependencies: []
+repo: https://github.com/mylar3/mylar3
+support: https://github.com/Bumper2l6/umbrel-la-cle/issues
+port: 4752
+gallery: []
+path: ""
+submitter: Bumper
+submission: https://github.com/Bumper2l6/umbrel-la-cle

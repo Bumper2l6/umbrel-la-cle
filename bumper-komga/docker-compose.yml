@@ -1,0 +1,30 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bumper-komga_server_1
+      APP_PORT: 25600
+
+  server:
+    image: ghcr.io/gotson/komga:1.30.3@sha256:3585021bc37f2a6dd4247c7501c918cf5d760f4e20aaded6cbdc02730369e115
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 1m
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      # Only the "BD" share of pc-general (Files → Network), READ-ONLY: Komga reads, Mylar writes.
+      # Nothing else of the network is visible to this app. "rslave" lets the app see the share
+      # even if umbrelOS mounts it after the app started.
+      - type: bind
+        source: ${UMBREL_ROOT}/network/192.168.0.100/BD
+        target: /bd
+        read_only: true
+        bind:
+          propagation: rslave
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:25600/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

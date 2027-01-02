@@ -1,0 +1,26 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bumper-mylar_server_1
+      APP_PORT: 8090
+
+  server:
+    image: lscr.io/linuxserver/mylar3:v0.11.0-ls287@sha256:b1328cd2d2d1f20fcf3387162c1e5581916a06b3112227ad72c727a3b134a031
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: America/Toronto
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      # The library: only the "BD" share of pc-general (Files → Network), read-write.
+      - type: bind
+        source: ${UMBREL_ROOT}/network/192.168.0.100/BD
+        target: /bd
+        bind:
+          propagation: rslave
+      # Same downloads folder as the torrent clients (qBittorrent / Transmission)
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
